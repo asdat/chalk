@@ -94,3 +94,16 @@ test('a deep chain reads the level from the instance it started on', () => {
 	chain.level = 2;
 	assert.equal(instance.level, 2);
 });
+
+test('the instance stores the level returned by the first read', () => {
+	let reads = 0;
+	const instance = new Chalk({
+		get level() {
+			reads++;
+			return reads === 1 ? 2 : 3;
+		},
+	});
+
+	assert.equal(instance.level, 2);
+	assert.equal(reads, 1);
+});

@@ -33,13 +33,14 @@ const levelDescriptor = {
 };
 
 const applyOptions = (object, options = {}) => {
-	if (options.level !== undefined) {
-		assertValidLevel(options.level);
+	const {level} = options;
+	if (level !== undefined) {
+		assertValidLevel(level);
 	}
 
 	// Detect level if not set manually. Written under the symbol rather than through `level`, as the prototype carrying that accessor is not installed until after this runs.
 	const colorLevel = stdoutColor ? stdoutColor.level : 0;
-	object[LEVEL] = options.level === undefined ? colorLevel : options.level;
+	object[LEVEL] = level === undefined ? colorLevel : level;
 };
 
 export class Chalk {
